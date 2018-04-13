@@ -19,7 +19,7 @@ This is the proposed procedure to remove the plugin along with any relevant code
       * Deactive Social Metrics Tracker plugin
       * Delete Plugin via on screen option
 
-> The plugin has an `uninstall.php` script and will run automatically when the users deletes the plugin.[uninstall-methods](https://developer.wordpress.org/plugins/the-basics/uninstall-methods/#method-2-uninstall-php)
+> The plugin has an `uninstall.php` script and will run automatically when the users deletes the plugin. [source: uninstall-methods](https://developer.wordpress.org/plugins/the-basics/uninstall-methods/#method-2-uninstall-php)
 This un-install script has $wpdb queries that will delete data associated with this plugin.
  
 2. Remove authors page in Admin panel
@@ -39,12 +39,12 @@ This un-install script has $wpdb queries that will delete data associated with t
 
 **_Addendum A._**
 
-This page, https://blogs.chapman.edu/authors, shows the breakdown of award categories from the social metrics tracker. 
+**Authors page**
 
-The template for this page is author_directory.php
+This page, https://blogs.chapman.edu/authors, shows the breakdown of award categories from the social metrics tracker. Seems that this page was setup this way using a custom template (`author_directory.php`).
    
-   I couldn't find where this view was generated within the template files. I discovered that the page is possibly created through the wp admin panel. After I deleted this page using the admin panel & emptied the trash, it removed the /author url & also removed the database data related to it.[page-template-files](https://developer.wordpress.org/themes/template-files-section/page-template-files/#creating-custom-page-templates-for-global-use)
+I discovered that the page is possibly created through the wp admin panel. After I deleted this page using the admin panel & emptied the trash, it removed the /author url & also removed the database data related to it. [source: page-template-files](https://developer.wordpress.org/themes/template-files-section/page-template-files/#creating-custom-page-templates-for-global-use)
 
-I checked with: select * from wp_posts where post_title='authors' and post_type='page';
+I verified that the DB data was removed with: `select * from wp_posts where post_title='authors' and post_type='page';`
 
 When user visits, https://blogs.chapman.edu/authors it shows 404 Not Found, which is expected.
