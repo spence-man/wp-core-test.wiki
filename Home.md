@@ -15,6 +15,7 @@ This is the proposed procedure to remove the plugin along with any relevant code
 
 1. Go through Admin panel and uninstall plugin.
     * In `wp-config.php`, allow plugin modification: `define('DISALLOW_FILE_MODS', false);` . This allows the option to delete the plugin.
+    * In `wp-config.php`, bypass FTP credential request when deleting plugin: `define('FS_METHOD', 'direct');`
     * In WP Admin, go to Network Admin > Plugins
       * Deactive Social Metrics Tracker plugin
       * Delete Plugin via on screen option
